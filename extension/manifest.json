@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "MakerWorld Translator",
+  "version": "0.1.0",
+  "description": "Make MakerWorld's \"Open in Bambu Studio\" button open OrcaSlicer, Cura or a 3MF download instead.",
+  "permissions": ["storage", "downloads"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://makerworld.com/*", "https://*.makerworld.com/*", "https://makerworld.com.cn/*", "https://*.makerworld.com.cn/*"],
+      "js": ["targets.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "MakerWorld Translator",
+    "default_popup": "popup.html"
+  }
+}

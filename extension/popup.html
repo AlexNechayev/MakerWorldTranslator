@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MakerWorld Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>“Open in Bambu Studio” opens…</h1>
+  <form id="form">
+    <fieldset id="targets"></fieldset>
+    <label id="custom-wrap" class="custom" hidden>
+      <span>Custom link</span>
+      <input id="custom" type="text" spellcheck="false" autocomplete="off">
+      <small id="custom-error" class="error" hidden>Use a slicer scheme such as <code>myslicer://</code>, not http or javascript.</small>
+    </label>
+    <label class="check">
+      <input id="relabel" type="checkbox">
+      <span>Rename the button on MakerWorld</span>
+    </label>
+  </form>
+  <p class="foot">PrusaSlicer only accepts links from Printables and Thingiverse. For PrusaSlicer, choose <b>Download the 3MF</b>.</p>
+  <script src="targets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MakerWorld Translator test harness</title>
+  <style>
+    body { font: 14px system-ui; margin: 24px; }
+    .btn { display: inline-block; padding: 8px 14px; background: #00ae42; color: #fff; border-radius: 6px; cursor: pointer; margin-right: 8px; }
+    pre { background: #f3f4f6; padding: 8px; white-space: pre-wrap; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <!-- Mimics MakerWorld's model page. Serve the repo root: python3 -m http.server -->
+  <p>Description text that mentions Bambu Studio in a long sentence should never be relabeled by the extension.</p>
+  <div class="btn" id="win"><span>Open in Bambu Studio</span></div>
+  <div class="btn" id="mac"><span>Open in Bambu Studio</span></div>
+  <h3>Launched</h3>
+  <pre id="log"></pre>
+
+  <script>
+    // Stand-in for chrome.storage / chrome.runtime so content.js runs outside an extension.
+    (() => {
+      const store = { target: 'orcaslicer', customTemplate: 'myslicer://open?file={url}', relabel: true };
+      const listeners = [];
+      window.__sent = [];
+      window.__launched = [];
+      globalThis.chrome = {
+        storage: {
+          sync: {
+            get: (defaults, cb) => setTimeout(() => cb({ ...defaults, ...store })),
+            set: (o) => {
+              const changes = {};
+              for (const k in o) { changes[k] = { newValue: o[k] }; store[k] = o[k]; }
+              listeners.forEach((f) => f(changes, 'sync'));
+            },
+          },
+          onChanged: { addListener: (f) => listeners.push(f) },
+        },
+        runtime: { sendMessage: (m, cb) => { window.__sent.push(m); cb({ ok: true }); }, lastError: null },
+      };
+    })();
+  </script>
+  <script src="../extension/targets.js"></script>
+  <script src="../extension/content.js"></script>
+  <script>
+    // Record whatever would leave the page instead of really launching it.
+    // Registered on document (after content.js's window listener), so it only sees what content.js let through.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a');
+      if (a && !/^https?:/.test(a.href)) {
+        window.__launched.push(a.getAttribute('href'));
+        document.getElementById('log').textContent = window.__launched.join('\n\n');
+        e.preventDefault();
+      }
+    }, true);
+
+    // MakerWorld's code, de-minified from chunk 51746-*.js (z = macOS check).
+    function openInStudio(z) {
+      const t = 'https://makerworld.bblmw.com/makerworld/model/X1/2918540/plate.3mf?at=1765&exp=1766&key=a%2Bb&sig=AbC/123=';
+      const i = 'Mini Tripod Pro - All Parts';
+      const n = document.createElement('a');
+      const r = encodeURIComponent(''.concat(t, '&name=').concat(i.replace(/\\|\/|\:|\*|\?|\"|\<|\>|\||&|\s|#/g, '_')));
+      n.href = z ? 'bambustudioopen://'.concat(r) : 'bambustudio://open?file='.concat(r);
+      n.style.display = 'none';
+      document.body.appendChild(n);
+      n.click();
+      document.body.removeChild(n);
+    }
+    document.getElementById('win').onclick = () => openInStudio(false);
+    document.getElementById('mac').onclick = () => openInStudio(true);
+  </script>
+</body>
+</html>
