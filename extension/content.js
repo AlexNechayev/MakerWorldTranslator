@@ -83,11 +83,14 @@
   const relabeled = new Set(); // text nodes we changed; original kept in node.__mwtOriginal
   const SHORT_LABEL = /^(.{0,25})Bambu Studio(.{0,25})$/s;
 
+  // { text, icon } for the current settings, or null to leave the page as is.
   function wantedLabel() {
     const t = MWT.getTarget(settings.target);
     if (!settings.relabel || t.kind === 'passthrough') return null;
-    if (t.kind === 'download') return 'Download 3MF';
-    return t.id === 'custom' ? null : t.label;
+    const icon = settings.showIcon ? MWT_ICONS.iconUrl(t.id) : null;
+    if (t.kind === 'download') return { text: 'Download 3MF', icon };
+    if (t.id === 'custom') return { text: 'slicer', icon };
+    return { text: t.label, icon };
   }
 
   function relabelNode(node, label) {
@@ -99,8 +102,8 @@
 
     let next;
     if (!label) next = original;
-    else if (label === 'Download 3MF' && /open in/i.test(original)) next = original.replace(/open in\s*Bambu Studio/i, label);
-    else next = original.replace('Bambu Studio', label);
+    else if (label.text === 'Download 3MF' && /open in/i.test(original)) next = original.replace(/open in\s*Bambu Studio/i, label.text);
+    else next = original.replace('Bambu Studio', label.text);
 
     if (node.nodeValue !== next) {
       node.__mwtOriginal = original;
@@ -111,6 +114,22 @@
       relabeled.delete(node);
     } else {
       relabeled.add(node);
+    }
+    setIcon(node.parentElement, next !== original && label ? label.icon : null);
+  }
+
+  // The icon is a ::before (content.css) on the label's own element, fed by a
+  // CSS variable. No elements are inserted, so React's markup stays intact;
+  // the label <span> has no style prop of its own for React to overwrite.
+  function setIcon(el, iconUrl) {
+    if (!el) return;
+    if (iconUrl) {
+      el.setAttribute('data-mwt-icon', '');
+      el.style.setProperty('--mwt-icon', `url("${iconUrl}")`);
+    } else if (el.hasAttribute('data-mwt-icon')) {
+      el.removeAttribute('data-mwt-icon');
+      el.style.removeProperty('--mwt-icon');
+      if (!el.getAttribute('style')) el.removeAttribute('style');
     }
   }
 

@@ -14,7 +14,14 @@ function render(settings) {
     input.checked = settings.target === t.id;
     const text = document.createElement('span');
     const title = document.createElement('b');
-    title.textContent = t.label;
+    const iconUrl = MWT_ICONS.iconUrl(t.id, { onLight: true });
+    if (iconUrl) {
+      const img = document.createElement('img');
+      img.src = iconUrl;
+      img.alt = '';
+      title.append(img);
+    }
+    title.append(t.label);
     const note = document.createElement('small');
     note.textContent = t.note;
     text.append(title, note);
@@ -23,6 +30,8 @@ function render(settings) {
   }
   $('custom').value = settings.customTemplate;
   $('relabel').checked = settings.relabel;
+  $('show-icon').checked = settings.showIcon;
+  $('show-icon').disabled = !settings.relabel;
   syncCustom(settings.target);
 }
 
@@ -39,6 +48,9 @@ $('form').addEventListener('change', (e) => {
     syncCustom(e.target.value);
   } else if (e.target.id === 'relabel') {
     chrome.storage.sync.set({ relabel: e.target.checked });
+    $('show-icon').disabled = !e.target.checked;
+  } else if (e.target.id === 'show-icon') {
+    chrome.storage.sync.set({ showIcon: e.target.checked });
   }
 });
 

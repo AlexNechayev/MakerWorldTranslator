@@ -43,6 +43,7 @@
     target: 'orcaslicer',
     customTemplate: 'myslicer://open?file={url}',
     relabel: true,
+    showIcon: true,
   };
 
   function getTarget(id) {

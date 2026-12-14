@@ -27,6 +27,8 @@ fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 2px; }
 .option:has(input:checked) { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .option input { margin-top: 2px; accent-color: var(--accent); }
 .option span { display: grid; }
+.option b { display: flex; align-items: center; gap: 6px; }
+.option b img { width: 16px; height: 16px; }
 small { color: var(--muted); font-size: 12px; }
 .custom { display: grid; gap: 4px; margin: 8px 0 0; }
 .custom[hidden] { display: none; }
@@ -37,4 +39,6 @@ small { color: var(--muted); font-size: 12px; }
 .error { color: #dc2626; }
 .check { display: flex; gap: 8px; align-items: center; margin-top: 12px; cursor: pointer; }
 .check input { accent-color: var(--accent); }
+.check.sub { margin-top: 6px; padding-left: 20px; }
+.check:has(input:disabled) { opacity: .5; cursor: default; }
 .foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }

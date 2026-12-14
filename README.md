@@ -21,6 +21,8 @@ The extension listens for that click in the capture phase and cancels it. It the
 | Custom link | your template | Placeholders: `{url}` (encoded URL), `{name}`, `{payload}` (MakerWorld's original), `{rawurl}`. |
 | Bambu Studio | – | Turns the extension off. |
 
+The button is also renamed ("Open in OrcaSlicer") and gets the slicer's logo. Both can be turned off in the popup. The logo is drawn with a CSS `::before` on the label (`content.css`), so nothing is inserted into MakerWorld's React markup. The OrcaSlicer and Cura logos come from those projects' repositories (see `extension/icons.js`) and belong to them.
+
 **PrusaSlicer** refuses `prusaslicer://` downloads from any host except printables.com and thingiverse.com (`Downloader.cpp`), so a direct link can't work. Use **Download the 3MF**.
 
 You still need to be logged in to MakerWorld. The extension only changes where the link goes.

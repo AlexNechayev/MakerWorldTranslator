@@ -1,0 +1,11 @@
+/* Slicer icon in front of the relabeled "Open in …" text. content.js sets
+   data-mwt-icon and --mwt-icon on the label's element. */
+[data-mwt-icon]::before {
+  content: "";
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 0.45em;
+  vertical-align: -0.3em;
+  background: var(--mwt-icon) center / contain no-repeat;
+}
