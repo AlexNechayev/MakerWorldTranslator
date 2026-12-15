@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MakerWorld Translator</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <!-- Shown in an iframe on MakerWorld. It is an extension page, so a click
+       on its button counts as the user gesture chrome.downloads.open needs. -->
+  <div class="card" role="status" aria-live="polite">
+    <img id="icon" alt="">
+    <div class="text">
+      <b id="title">Getting the model…</b>
+      <small id="detail"></small>
+      <div class="bar" id="bar" hidden><i id="fill"></i></div>
+    </div>
+    <div class="actions" id="actions"></div>
+    <button class="close" id="close" title="Close" aria-label="Close">×</button>
+  </div>
+  <script src="targets.js"></script>
+  <script src="icons.js"></script>
+  <script src="threemf.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

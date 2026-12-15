@@ -44,7 +44,17 @@
     customTemplate: 'myslicer://open?file={url}',
     relabel: true,
     showIcon: true,
+    // OrcaSlicer printer to open models with; '' keeps MakerWorld's Bambu printer.
+    printer: '',
+    // Last printer name typed in the popup, kept while the Bambu printer is chosen.
+    printerName: '',
   };
+
+  // The printer rewrite produces an OrcaSlicer/Bambu project file, so it only
+  // makes sense when the file goes to OrcaSlicer or to disk.
+  function supportsPrinterSwitch(target) {
+    return target.id === 'orcaslicer' || target.kind === 'download';
+  }
 
   function getTarget(id) {
     return TARGETS.find((t) => t.id === id) || TARGETS.find((t) => t.id === DEFAULTS.target);
@@ -122,7 +132,7 @@
       .includes(m[1].toLowerCase());
   }
 
-  const api = { TARGETS, DEFAULTS, getTarget, parseBambuLink, buildLaunchUrl, downloadFilename, isSafeTemplate };
+  const api = { TARGETS, DEFAULTS, getTarget, supportsPrinterSwitch, parseBambuLink, buildLaunchUrl, downloadFilename, isSafeTemplate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MWT = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

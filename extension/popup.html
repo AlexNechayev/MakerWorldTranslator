@@ -14,6 +14,22 @@
       <input id="custom" type="text" spellcheck="false" autocomplete="off">
       <small id="custom-error" class="error" hidden>Use a slicer scheme such as <code>myslicer://</code>, not http or javascript.</small>
     </label>
+    <section id="printer-section" hidden>
+      <h2>Printer profile</h2>
+      <label class="option">
+        <input type="radio" name="printer-mode" value="bambu">
+        <span><b>MakerWorld's Bambu printer</b><small>Opens the project as the designer published it.</small></span>
+      </label>
+      <label class="option">
+        <input type="radio" name="printer-mode" value="mine">
+        <span><b>My OrcaSlicer printer</b><small>Switches the printer in the 3MF, then you open it with one more click.</small></span>
+      </label>
+      <label id="printer-wrap" class="custom" hidden>
+        <span>Printer name, exactly as OrcaSlicer shows it</span>
+        <input id="printer" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. ZeroG Mercury One.1 KE">
+        <small>The file opens in your computer's default app for .3mf files. Make that OrcaSlicer (on a Mac: Finder › Get Info › Open with › Change All).</small>
+      </label>
+    </section>
     <label class="check">
       <input id="relabel" type="checkbox">
       <span>Rename the button on MakerWorld</span>

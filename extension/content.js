@@ -40,6 +40,22 @@
       e.preventDefault();
       e.stopImmediatePropagation();
 
+      // "My printer": the 3MF is fetched and rewritten by the extension
+      // (panel.html), because the slicer can't be told which printer to use.
+      const printer = (settings.printer || '').trim();
+      if (printer && MWT.supportsPrinterSwitch(target)) {
+        showPanel({
+          url: link.url,
+          payload: target.id === 'orcaslicer' ? MWT.buildLaunchUrl(target, link) : '',
+          name: link.name.replace(/_/g, ' '),
+          filename: MWT.downloadFilename(link),
+          printer,
+          open: target.kind !== 'download',
+          slicer: target.label,
+        });
+        return;
+      }
+
       if (target.kind === 'download') {
         const filename = MWT.downloadFilename(link);
         chrome.runtime.sendMessage({ type: 'download', url: link.url, filename }, (res) => {
@@ -77,6 +93,43 @@
   function labelFor(target) {
     return target.id === 'custom' ? 'your slicer' : target.label;
   }
+
+  // ---- Printer-switch panel -------------------------------------------------
+
+  let panel = null;
+  let panelJob = null;
+
+  function showPanel(job) {
+    closePanel();
+    panelJob = job;
+    panel = document.createElement('iframe');
+    panel.src = chrome.runtime.getURL('panel.html') + '#' + encodeURIComponent(JSON.stringify(job));
+    panel.title = 'MakerWorld Translator';
+    panel.setAttribute('allowtransparency', 'true');
+    Object.assign(panel.style, {
+      position: 'fixed', left: '50%', bottom: '18px', transform: 'translateX(-50%)',
+      width: 'min(460px, calc(100vw - 24px))', height: '92px', border: '0',
+      zIndex: '2147483647', background: 'transparent', colorScheme: 'normal',
+    });
+    document.body.appendChild(panel);
+  }
+
+  function closePanel() {
+    panel?.remove();
+    panel = null;
+    panelJob = null;
+  }
+
+  window.addEventListener('message', (e) => {
+    if (!panel || e.source !== panel.contentWindow) return;
+    if (e.origin !== new URL(chrome.runtime.getURL('')).origin) return;
+    if (e.data?.mwt === 'close') closePanel();
+    if (e.data?.mwt === 'fallback' && panelJob?.payload) {
+      // The click in the panel also activates this page, so the launch is allowed.
+      launch(panelJob.payload);
+      closePanel();
+    }
+  });
 
   // ---- Relabel "Open in Bambu Studio" ---------------------------------------
 

@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light dark;
+  --fg: #111827;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --line: #e5e7eb;
+  --accent: #00ae42;
+  --error: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #f3f4f6; --muted: #9ca3af; --bg: #1f2937; --line: #374151; }
+}
+html, body { margin: 0; background: transparent; }
+body { font: 13px/1.35 system-ui, sans-serif; color: var(--fg); padding: 6px; }
+.card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+  position: relative;
+}
+#icon { width: 28px; height: 28px; flex: none; }
+#icon:not([src]) { display: none; }
+.text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.text b, .text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+small { color: var(--muted); font-size: 12px; }
+.error #title { color: var(--error); }
+.error small { white-space: normal; }
+.bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+.bar.indeterminate i { width: 35%; animation: slide 1.1s ease-in-out infinite; }
+@keyframes slide { from { margin-left: -35%; } to { margin-left: 100%; } }
+.actions { display: flex; gap: 6px; flex: none; }
+.actions button {
+  font: 600 13px system-ui, sans-serif; padding: 8px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--fg);
+}
+.actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.actions button:focus-visible, .close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.close {
+  position: absolute; top: 2px; right: 4px; border: 0; background: none; color: var(--muted);
+  font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 4px;
+}

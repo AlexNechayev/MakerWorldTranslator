@@ -18,6 +18,8 @@ body {
   background: var(--bg);
 }
 h1 { font-size: 14px; margin: 0 0 10px; }
+h2 { font-size: 13px; margin: 14px 0 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+section[hidden] { display: none; }
 fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 2px; }
 .option {
   display: flex; gap: 8px; align-items: flex-start;

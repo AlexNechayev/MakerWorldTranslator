@@ -1,16 +1,55 @@
 {
   "manifest_version": 3,
   "name": "MakerWorld Translator",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Make MakerWorld's \"Open in Bambu Studio\" button open OrcaSlicer, Cura or a 3MF download instead.",
-  "permissions": ["storage", "downloads"],
-  "background": { "service_worker": "background.js" },
+  "permissions": [
+    "storage",
+    "downloads",
+    "downloads.open"
+  ],
+  "host_permissions": [
+    "https://*.bblmw.com/*",
+    "https://*.bblmw.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["https://makerworld.com/*", "https://*.makerworld.com/*", "https://makerworld.com.cn/*", "https://*.makerworld.com.cn/*"],
-      "js": ["targets.js", "icons.js", "content.js"],
-      "css": ["content.css"],
+      "matches": [
+        "https://makerworld.com/*",
+        "https://*.makerworld.com/*",
+        "https://makerworld.com.cn/*",
+        "https://*.makerworld.com.cn/*"
+      ],
+      "js": [
+        "targets.js",
+        "icons.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.html",
+        "panel.css",
+        "panel.js",
+        "targets.js",
+        "icons.js",
+        "threemf.js"
+      ],
+      "matches": [
+        "https://makerworld.com/*",
+        "https://*.makerworld.com/*",
+        "https://makerworld.com.cn/*",
+        "https://*.makerworld.com.cn/*"
+      ]
     }
   ],
   "action": {

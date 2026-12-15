@@ -33,6 +33,30 @@ function render(settings) {
   $('show-icon').checked = settings.showIcon;
   $('show-icon').disabled = !settings.relabel;
   syncCustom(settings.target);
+
+  $('printer').value = settings.printer || settings.printerName;
+  const mode = settings.printer ? 'mine' : 'bambu';
+  document.querySelector(`input[name=printer-mode][value=${mode}]`).checked = true;
+  syncPrinter(settings.target, mode);
+}
+
+function syncPrinter(target, mode) {
+  $('printer-section').hidden = !MWT.supportsPrinterSwitch(MWT.getTarget(target));
+  $('printer-wrap').hidden = mode !== 'mine';
+}
+
+function currentTarget() {
+  return document.querySelector('input[name=target]:checked')?.value;
+}
+
+function currentMode() {
+  return document.querySelector('input[name=printer-mode]:checked')?.value;
+}
+
+// Only an active "My printer" choice with a name switches printers.
+function savePrinter() {
+  const name = $('printer').value.trim();
+  chrome.storage.sync.set({ printerName: name, printer: currentMode() === 'mine' ? name : '' });
 }
 
 function syncCustom(target) {
@@ -46,6 +70,11 @@ $('form').addEventListener('change', (e) => {
   if (e.target.name === 'target') {
     chrome.storage.sync.set({ target: e.target.value });
     syncCustom(e.target.value);
+    syncPrinter(e.target.value, currentMode());
+  } else if (e.target.name === 'printer-mode') {
+    syncPrinter(currentTarget(), e.target.value);
+    savePrinter();
+    if (e.target.value === 'mine') $('printer').focus();
   } else if (e.target.id === 'relabel') {
     chrome.storage.sync.set({ relabel: e.target.checked });
     $('show-icon').disabled = !e.target.checked;
@@ -53,6 +82,14 @@ $('form').addEventListener('change', (e) => {
     chrome.storage.sync.set({ showIcon: e.target.checked });
   }
 });
+
+// Debounced: chrome.storage.sync allows a limited number of writes per minute.
+let printerTimer;
+$('printer').addEventListener('input', () => {
+  clearTimeout(printerTimer);
+  printerTimer = setTimeout(savePrinter, 400);
+});
+$('printer').addEventListener('change', savePrinter);
 
 $('custom').addEventListener('input', (e) => {
   const value = e.target.value.trim();
